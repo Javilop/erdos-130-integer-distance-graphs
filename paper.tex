@@ -1,0 +1,644 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr,tikz}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Integer distances in general position with small independent sets and long cycles},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-130-integer-distance-graphs}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 130\quad / \quad INTEGER DISTANCES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Extremal geometry}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Article and source on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\dif}{\mathbin{\backslash}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\left\|#1\right\|}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rnd}[1]{\left\lfloor #1\right\rceil}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newtheorem{prop}{Proposition}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Integer distances in general position with small independent sets and long cycles\par}
+\medskip
+{\large Javi Lopez}\qquad 22 December 2026
+\end{center}
+
+\begin{abstract}
+For every sufficiently large $n$ we give $n$ points in the plane
+with no three collinear and no four concyclic whose integer-distance
+graph is $K_4$-free and has chromatic number
+$\gg (\log n)^{4/5}/(\log\log n)^2$.
+A second construction gives exponent $2/3$, up to logarithmic
+factors, with girth at least a constant times
+$(\log n/\log\log n)^{1/3}$.
+We use words of a fixed composition and prove faithful realizability
+for every $K_4$-free induced subgraph of their transposition graph.
+In the infinite setting we give a two-point extension lemma,
+a joint chromatic and clique spectrum in terms of the finite
+integral clique parameter, and sharp diameter bounds under
+finite deletions.
+\end{abstract}
+
+\section{Results and background}
+For $P\subset\R^2$, put an edge between distinct points precisely when
+their Euclidean distance is an integer. Write $G(P)$ for this graph,
+and call $P$ admissible if no three points are collinear and no four
+are concyclic. Write $\alpha,\chi,\omega$ for independence, chromatic
+and clique numbers. Girth is the length of a shortest cycle, infinite
+for forests. Write $u=\log n$, $v=\log\log n$ with natural logarithms.
+
+\begin{thm}\label{t:main}
+For every sufficiently large $n$ the following bounds are attainable
+by graphs $G(P)$ with $P$ admissible and $|P|=n$, using separate sets.
+\[
+\begin{array}{lll}
+\textnormal{(i)} &\omega\le3, & \alpha/n\ll v^2/u^{4/5},\\[3pt]
+\textnormal{(ii)} &\mathrm{girth}\gg (u/v)^{1/3},\quad &
+\alpha/n\ll v^{8/3}/u^{2/3},\\[3pt]
+\textnormal{(iii)} &\mathrm{girth}\gg \sqrt u, &
+\alpha/n\ll v/\sqrt u .
+\end{array}
+\]
+In each case $\chi\ge n/\alpha$.
+\end{thm}
+Tomon's Theorem~1.6 \cite{tomon} gives $\alpha/n\ll v/\sqrt u$
+for infinitely many $n$. Parts (i) and (ii) improve the dependence
+on $n$. Part (iii) attains that estimate with longer cycles.
+Tomon uses integer coordinates in a grid. We give no coordinate bound.
+\begin{thm}\label{t:fixed}
+For every fixed integer $k\ge2$ and every $g\ge4$ there is an
+admissible planar set of at most $\exp(C_k g)$ points with
+$\chi(G)>k$ and girth at least $g$.
+\end{thm}
+The dependence on $g$ is exponential in both directions for each
+$k\ge3$. Indeed a vertex-minimal induced subgraph with $\chi>k$
+has minimum degree at least $k$. Distinct nonbacktracking paths of
+length at most $\lfloor(g-1)/2\rfloor$ from a fixed root have distinct
+endpoints by the girth condition. The last layer alone gives at least
+$(k-1)^{\lfloor(g-1)/2\rfloor}$ vertices.
+
+Andr\'asfai and Erd\H os \cite{bloom} (Problem~130) ask how large $\chi$ and $\omega$
+can be for infinite admissible sets, in particular whether $\chi$ can
+be infinite. This last question was already answered affirmatively by
+Star Fleet Math \cite{star} and by Lloyd.H \cite{lloyd}. Section~\ref{s:spectrum}
+gives sharp diameter bounds after finite losses.
+
+The gain in (i) comes from separating two scales that are tied
+together for subsets. With words of length $d$ and $m$ copies of
+each letter, a vertex has order $d^2$ neighbors but the cliques
+through it have size at most $m+1$. We can thin the graph less
+aggressively when $m$ is smaller than $d$.
+
+\clearpage
+\section{Words of fixed composition}
+Let $q\ge2$ and $m\ge1$ be integers and put $d=qm$. Take all
+$N=d!/(m!)^q$ words with $m$ copies of each letter in $[q]$.
+In their transposition graph $J$ join two distinct words when they
+differ by interchanging two positions. This is a multicolored
+Johnson graph \cite{bed}, the ordinary $J(2m,m)$ for $q=2$.
+A \emph{line} is obtained from a word with $m-1$ copies of $a$,
+$m+1$ of $b$ and $m$ of the remaining letters, by replacing
+one $b$ by $a$ in all $m+1$ ways, where $a\ne b$. Use the indexing
+by the ordered pair and the initial word, even if $m=1$.
+
+Each line is a clique. Each word belongs to $d(q-1)$ lines,
+by changing one letter to another. Each edge belongs to two lines,
+by making the swapped entries equal to one of their two letters.
+Every clique of size at least three lies in a line. To see this,
+fix a member $x$ and subtract it from each of the others. Each
+difference has support a pair, with opposite nonzero coefficients.
+These supports are distinct. Any two intersect in a coordinate with
+equal coefficients, since the corresponding words are adjacent.
+A family of pairwise intersecting pairs with no common coordinate
+must consist of the three pairs on three coordinates. This is
+impossible since the common coefficients would have to alternate
+signs around a triangle. Thus the swaps all use one coordinate,
+changing its letter to the same other letter, as required.
+
+\subsection*{Geometry}
+Lloyd.H \cite[Faithful finite realization]{lloyd} realizes every
+triangle-free induced Johnson subgraph faithfully, meaning that all
+nonedges have nonintegral length. The Open Math Agents proof
+\cite{oma} uses an additive unit-circle model on subsets, excluding
+four members in a star or top, to realize edges without prescribing
+nonedges. We allow repeated letters and prove simultaneous nonedge
+avoidance.
+
+\begin{prop}\label{p:faithful}
+Every $K_4$-free induced subgraph of $J$ has an admissible
+faithful realization in the plane.
+\end{prop}
+\begin{proof}
+For independent real variables $t_j$ put $w_j=(1+it_j)/(1-it_j)$,
+$Z_j=w_j^2$ and $z_x=\sum_{j=1}^d x_j Z_j$. For rational parameters the
+edge lengths are rational. Each is an integer multiple of
+$|w_a^2-w_b^2|=2|\operatorname{Im}(w_a\overline{w_b})|$
+for two positions $a,b$. Write $L_{xy}=z_x-z_y$ and $L^*$ for
+substitution $Z_j\mapsto Z_j^{-1}$. Before specialization the
+$Z_j$ are algebraically independent over $\mathbb C$ as rational
+functions. On real parameters $L^*_{xy}$ is the conjugate of
+$L_{xy}$. Any two distinct words differ in at least two positions,
+and in exactly two if and only if adjacent.
+
+We check the degeneracies. Each $L_{xy}$ is a nonzero prime up to a
+unit in the Laurent polynomial ring in the $Z_j$, by localizing a
+linear polynomial involving at least two variables. If it has at least
+three terms it cannot be associated to any $L^*_{UV}$. Its exponent
+set consists of unit vectors and is not a translate of a set of
+negative unit vectors. Indeed for three or more vectors such a
+translation would make all the sums of paired unit vectors equal,
+which is impossible. Two distinct differences sharing one
+endpoint cannot be associates either. A translation between two
+sets of at least two unit vectors is zero, since an ordered difference
+determines both vectors. Thus association would require proportional differences.
+But no three distinct words are collinear as vectors, since they
+all lie on the same Euclidean sphere.
+
+For four distinct members, label a nonedge $1,2$ and abbreviate their
+differences by $L_{ij}$. Identical reality of the cross-ratio would
+require
+\[
+ L_{12}L_{34}L^*_{13}L^*_{24}=L^*_{12}L^*_{34}L_{13}L_{24}.
+\]
+Yet $L_{12}$ divides no factor on the right. Every four members
+admit such a nonedge. Similarly, a triple with nonedge $1,2$ cannot
+have $L_{12}/L_{13}$ identically real. A triple forming a clique is
+in a line of words, hence maps to points $C+(a-b)Z_j$ on one
+circle, noncollinear when distinct. Thus coincidences, collinearity and concyclicity all
+give proper algebraic exclusions. The real and imaginary parts of
+$z_x$ are rational functions over $\mathbb Q$ in the $t_j$, so
+clearing denominators in the usual determinants gives finitely
+many nonzero polynomials over $\mathbb Q$.
+
+For a nonedge, its squared length $L_{xy}L^*_{xy}$ is a rational
+function over $\mathbb Q$ in the $t_j$. It is not a square even over
+$\mathbb C$. To see this use the birational variables $w_j$. The
+factor $\sum a_j w_j^2$ of the squared length, with $a_j$ the
+coefficients of $L_{xy}$, has rank at least three. It is irreducible
+since a product of two linear forms has rank at most two. It stays
+prime in the Laurent ring. The reciprocal factor is also prime and
+is nonassociate by the same exponent argument, now dilated by two.
+Hence the first prime has multiplicity one.
+
+Write each squared nonedge length as $P/Q$ over $\mathbb Q$.
+Then $PQ$ is not associated to a square. Use the simultaneous
+specialization lemma of \cite{lloyd} on these finitely many
+polynomials, avoiding the zeros of every denominator and the
+nonzero degeneracy polynomials above. This gives rational parameters
+with every $PQ$ nonsquare in $\mathbb Q$, so $P/Q$ is nonsquare
+too. Dilation by a common denominator of edge lengths finishes.
+\end{proof}
+
+\section{Sampling the transposition graph}
+Retain each vertex independently with probability $p$ to form $W$,
+and put $\mu=pN$. The independent-set argument adapts the shadow
+count and deletion algorithm from Lloyd.H \cite[Finite Johnson seeds]{lloyd}
+to the lines above. We charge only fingerprints present in the sample.
+
+\begin{lem}\label{l:containers}
+Let $2/(m+1)\le\eta<1$. Every independent set $I$ in $J$ admits a
+fingerprint $F\subset I$ and a set $U(F)$ disjoint from $F$, determined
+by $F$, such that
+\[
+ I\subset F\cup U(F),\qquad |U(F)|\le\eta N,\qquad
+ |F|\le L:=1+\frac{8N}{d^2}\log(1/\eta).
+\]
+\end{lem}
+\begin{proof}
+Put $\lambda=d(q-1)$. For a current set $U$ of $s$ vertices,
+let $a_i$ count its members on line $i$. We have
+$\sum a_i=\lambda s$, $\sum a_i^2=4e(U)+\lambda s$ and
+there are $N\lambda/(m+1)$ lines. Cauchy--Schwarz gives
+\[
+  N(4e(U)+\lambda s)\ge\lambda(m+1)s^2.
+\]
+If $s>\eta N$, then $2e(U)/s\ge\lambda(m+1)s/(4N)\ge d^2s/(8N)$
+since $q\ge2$.
+Starting with every vertex available, inspect a vertex
+of maximum current degree, breaking ties by a fixed order. If it lies
+in $I$, record it and discard it and all its remaining neighbors.
+Otherwise discard it alone. Stop as soon as $s\le\eta N$. The recorded
+vertices form $F$. Replacing the membership test for $I$ by membership
+in $F$ reproduces every decision, hence the residual set $U(F)$.
+Each recording reduces the current size by at least the fraction
+$d^2/(8N)$. Just before the last recording the size exceeds $\eta N$,
+giving the bound on $|F|$.
+\end{proof}
+\begin{lem}\label{l:tails}
+For $L\le\mu$ and $t\ge\eta\mu$, using the parameters above,
+\[
+ \Pr\bigl(\alpha(J[W])\ge L+t\bigr)
+ \ \le\
+ \left(\frac{e\mu}{L}\right)^L
+ \left(\frac{e\eta\mu}{t}\right)^t .
+\]
+\end{lem}
+\begin{proof}
+A witness requires $F\subset W$ and at least $t$ points in
+$U(F)\cap W$. These events are independent for each possible $F$.
+The binomial exponential moment with parameter $\log(t/(\eta\mu))$
+bounds the latter probability by the second factor. To sum the former
+probabilities put $z=L/\mu\le1$. Then
+\[
+ \sum_{j\le L}\binom Nj p^j\le z^{-L}(1+pz)^N
+ \le z^{-L}\exp(z\mu).
+\]
+\end{proof}
+
+\begin{lem}\label{l:walks}
+Let $X_\ell$ count cycles of length $\ell$ in $J[W]$, including those
+with chords. For $3\le\ell\le d$,
+\[
+ \frac{\mathbb E X_\ell}{\mu}
+ \le b_\ell:=p^{-1}(e\ell dp)^\ell,\qquad
+ \frac{b_{\ell+1}}{b_\ell}\le e^2(\ell+1)dp.
+\]
+Also $\mathbb E X_3/\mu\le d^2mp^2$.
+\end{lem}
+\begin{proof}
+A coordinate touched only once changes permanently. Thus a closed
+walk of $\ell$ transpositions uses at most $\ell$ coordinates.
+Enlarge them to $\ell$ coordinates in $\binom d\ell$ possible ways.
+There are at most $N\binom d\ell\ell^{2\ell}\le N(ed\ell)^\ell$
+walks. Each cycle has $\ell$ distinct vertices. The ratio estimate
+uses $(1+1/\ell)^\ell\le e$. Finally each vertex lies on at most
+$\lambda\binom m2\le d^2 m$ triangles, counting by lines.
+\end{proof}
+
+\section{Choosing the scales}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use the following three profiles, with a sufficiently small absolute
+constant $c>0$. In (i) and (ii) let $q$ tend to infinity. In (iii)
+let $m$ tend to infinity with $q=2$.
+\[
+\begin{array}{c@{\quad}ccc}
+\toprule
+  &m &p& \text{delete a vertex from each}\\
+\midrule
+\text{(i)} & \lfloor q^4/(\log q)^6\rfloor
+           &c(dm)^{-2/3} & K_4\\
+\text{(ii)}& q^2 &c d^{-4/3} &\text{cycle through length }\lfloor d^{1/3}\rfloor\\
+\text{(iii)}&d/2 & c d^{-3/2}&\text{cycle through length }\lfloor d^{1/2}\rfloor\\
+\bottomrule
+\end{array}
+\]
+
+\emph{Cost of deletions.}
+In (i) each vertex is in at most $\lambda\binom m3\le d^2m^2$
+four-cliques. The expected number sampled is at most
+$\mu d^2 m^2 p^3=\mu c^3$.
+For (ii) and (iii) put $\gamma=1/3$ and $1/2$, respectively,
+so $p=cd^{-1-\gamma}$. By Lemma~\ref{l:walks} the expected triangle
+count is at most $\mu c^2m d^{-2\gamma}\le\mu c^2$.
+The remaining cycle counts satisfy
+\[
+  \sum_{\ell=4}^{\lfloor d^\gamma\rfloor}\mathbb E X_\ell
+   \le 2\mu b_4
+   =2(4e)^4\mu c^3d^{1-3\gamma},
+\]
+since successive terms in the bound have ratio at most
+$e^2 c\le1/2$. Thus in all cases the expected cost is at most $\mu/32$.
+
+\emph{Independent sets.}
+Take $\eta=2/(m+1)$, $A=N(\log d)^2/d^2$.
+In all three profiles, $L\le9N\log d/d^2=o(\mu)$.
+The logarithm of the first factor of Lemma~\ref{l:tails} is at most
+$27 A$, since $\mu\le N$ and $L\ge N/d^2$ for large $d$.
+In (i) and (ii) take $t=100(A+\mu/m)$. The second factor is at
+most $(2e/100)^t$, so with probability tending to one
+\[
+   \frac{\alpha(J[W])}{\mu}
+   \ll \frac{(\log d)^2}{p d^2}+\frac1m
+   \ll
+   \begin{cases}
+     1/m &\text{in (i)},\\
+     (\log d)^2/d^{2/3} &\text{in (ii)}.
+   \end{cases}
+\]
+Indeed in (i), $pd^2/m=c(q^4/m)^{1/3}\asymp(\log d)^2$.
+For (iii) put $t=100N\log d/d^2$. Then
+$\log(e\eta\mu/t)=-(1/2+o(1))\log d$.
+This also beats $27A$ in the exponent, giving
+$\alpha(J[W])/\mu\ll(\log d)/\sqrt d$ with probability tending to one.
+
+\emph{Extraction.}
+Also $|W|\ge3\mu/4$ with probability tending to one.
+Markov's inequality now gives an outcome with both required bounds
+and at most $\mu/8$ deletions. Retain exactly $B=\lfloor\mu/2\rfloor$
+survivors. Their induced graph is $K_4$-free in all three profiles,
+so Proposition~\ref{p:faithful} applies.
+
+\clearpage
+\emph{All sizes.}
+Consecutive values of $B$ can have large ratios. We use the
+preceding profile size, rather than pruning a much larger set.
+By Stirling's formula,
+\[
+ \log B\sim d\log q
+\]
+in all three profiles, since $\log N=d\log q+O(q\log(m+1))$
+and $|\log p|=O(\log d)$. Consecutive values of \emph{the logarithm}
+of $B$ therefore have ratio tending to one.
+For any large $n$ take the parameter immediately before the first
+one giving $B>n$. We have $B\le n$ and $\log B\sim\log n$.
+Take $\lceil n/B\rceil$ disjoint copies and trim the final one to
+reach $n$. This is possible by Lemma~\ref{l:block} below. Independence
+numbers add across components, so the independence ratio increases
+by a factor of at most two. The girth cannot decrease.
+
+In (i) we now have
+\[
+ u\asymp q^5/(\log q)^5,\qquad v\asymp\log q,\qquad
+ m\asymp u^{4/5}/v^2 .
+\]
+In (ii), $d=q^3\asymp u/v$ and $\log d\asymp v$.
+Finally in (iii), $d\asymp u$. Substitution gives all three bounds.
+\end{proof}
+
+\section{Exponential size for fixed chromatic threshold}
+\begin{proof}[Proof of Theorem~\ref{t:fixed}]
+Put $q=2$, $\eta=1/(64k)$, $p=a/d^2$, $t=\mu/(4k)$.
+Take $a$ a sufficiently large constant depending on $k$.
+Indeed $L/\mu\to8\log(64k)/a$, so we may ensure $L\le\mu/(4k)$
+and
+\[
+  \frac L\mu\log\frac{e\mu}L +\frac1{4k}\log\frac{e}{16}<0
+\]
+with a fixed margin. Consequently $\alpha(J[W])\le\mu/(2k)$
+and $|W|\ge3\mu/4$ hold with probability tending to one.
+Choose an even $d$ at least $2e^2ag$ and sufficiently large in terms
+of $k$, with $d=O_k(g)$. By Lemma~\ref{l:walks},
+$\sum_{\ell=3}^{g-1}b_\ell\le2b_3=O(a^2/d)$.
+With positive probability at most $\mu/8$ vertices must be deleted
+to destroy all these cycles while the other two bounds hold.
+The remaining graph has more than $k\alpha(J[W])$ vertices and at
+most $2^d$. Apply Proposition~\ref{p:faithful}.
+\end{proof}
+
+For context, qualitative existence also follows from Tomon's
+Theorem~1.5 applied to Cartesian powers of $K_{k+1}$, together with
+\cite{lloyd}. Indeed, by representing words by one symbol per
+coordinate block, these powers are induced subgraphs of Johnson
+graphs. The high-girth induced subgraph then admits the
+triangle-free realization in \cite{lloyd}.
+
+\clearpage
+\section{Extending a finite placement}\label{s:extension}
+Fix any $H>1$. We will always keep pairwise distances greater than $H$.
+
+\begin{lem}\label{l:two}
+Let $P$ be a finite admissible set with this separation. Choose at
+most two members of $P$. There is an arbitrarily distant new point
+whose integer-distance neighbors in $P$ are exactly the chosen
+members, preserving admissibility and separation.
+\end{lem}
+\begin{proof}
+With no prescribed neighbor, avoid the countably many forbidden
+lines and circles. With one prescribed neighbor, use a sufficiently
+large integer radius about it. Every other forbidden line or circle
+cuts this circle in at most two points, taking the radius larger than
+those of all the finitely many circles through old triples.
+
+For two prescribed neighbors choose coordinates $(0,0),(L,0)$,
+where $L>1$. For large positive integers $m$ take the point $(x,y)$
+with $y>0$ at respective distances $m,m+1$. Thus
+\[
+ 2Lx=L^2-1-2m,\qquad
+ Y^2=R(m):=4L^2m^2-(L^2-1-2m)^2,\quad Y=2Ly .
+\]
+The leading coefficient of $R$ is positive. As $m$ grows these
+points escape every bounded region. They eventually avoid the
+circles through old triples. For real constants $A,B,d$, the relation
+$dY=A+Bm$ at three distinct parameters would imply
+\[
+  (A+Bm)^2-d^2 R(m)\equiv0
+\]
+by quadratic interpolation. Evaluating at zero gives
+$A^2+d^2(L^2-1)^2=0$, so $A=d=B=0$. Since $x$ is nonconstant
+affine in $m$, each fixed line therefore excludes at most two
+parameters.
+
+Now fix another point $(c,d)$ in $P$. If its distance to $(x,y)$ is
+an integer, write it as $m+k$, with $k$ integral and
+$|k|\le\sqrt{c^2+d^2}$ by the triangle inequality. Subtracting squares
+gives
+\[
+ dY=\underbrace{(c^2+d^2-k^2)L-c(L^2-1)}_{A}
+       +\underbrace{2(c-kL)}_{B}m .
+\]
+Three hits for this fixed $k$ would force $d=A=B=0$. Then $c=kL$ and
+$k(k-1)L(L^2-1)=0$, giving one of the two prescribed points. Thus
+each other old point excludes only finitely many parameters.
+\end{proof}
+\begin{lem}\label{l:block}
+One may add any finite admissibly realized graph as a disjoint
+induced block, arbitrarily far away, retaining the separation.
+\end{lem}
+\begin{proof}
+Dilate the new block by a large positive integer congruent to one
+modulo the denominator of every rational noninteger length in it.
+This preserves all adjacencies and nonadjacencies. Translate to
+avoid all integral cross-distances, all coincidences and all mixed
+collinear or concyclic tuples. The first two requirements exclude
+countably many circles and points. Mixed triples exclude lines.
+A mixed quadruple split three to one excludes a circle. For a split
+two to two, the circle determinant is a nonzero polynomial in the
+translation. Indeed, for nonparallel pair directions translate one
+new point onto the old line away from the old pair. Three distinct
+collinear points and a fourth off their line have nonzero determinant.
+For parallel directions put the pairs on distinct parallel lines
+with different perpendicular bisectors. Again the determinant is
+nonzero. Thus the restrictions together exclude only a null set.
+\end{proof}
+
+\begin{lem}\label{l:triple}
+Three vertices of an admissible set have only finitely many common
+neighbors.
+\end{lem}
+\begin{proof}
+Put one vertex at zero and call the others $v,w$. Write the three
+distances of a common neighbor $z$ as $m,m+i,m+j$. Again only
+finitely many integer pairs $(i,j)$ occur. For fixed $i,j$,
+\[
+  2v\cdot z=|v|^2-i^2-2mi,\qquad
+  2w\cdot z=|w|^2-j^2-2mj .
+\]
+As $v,w$ are independent, $z$ is affine in $m$. Its possible values
+belong to a line or a singleton. Admissibility gives at most two.
+\end{proof}
+
+\section{Sharp parameters after finite deletions}\label{s:spectrum}
+Write $M$ for the supremum of the sizes of finite admissible sets
+with all pair distances integral. This is the parameter from
+Problem~213. The link to the clique question in Problem~130 is
+recorded in \cite{plasma}. For the spectrum below, $\omega$ is the
+supremum of the sizes of cliques. Lemma~\ref{l:triple} rules out
+an infinite clique, also excluded by Anning and Erd\H os \cite{AE}.
+We give the result parametrically, so it works
+even without invoking Liu's uniform bound \cite{liu}. If one allows
+$M=\aleph_0$ in this formulation, $\omega=\aleph_0$ means unbounded
+finite cliques.
+
+\begin{thm}\label{t:stable}
+The possible pairs $(\chi,\omega)$ for infinite admissible sets are
+$(1,1)$ and precisely
+\[
+  2\le\chi\le\aleph_0,\qquad 2\le\omega\le\min(\chi,M).
+\]
+Every pair can be kept unchanged after any finite vertex and edge
+deletions. For $\chi\ge2$ choose a finite exact girth $g$ consistent
+with the pair. Thus $g=3$ for $\omega\ge3$, $g\ge4$ for $\omega=2$,
+and $g$ must be even if $\chi=2$.
+
+Put $b=3$ when $\chi=2$ and $b=2$ otherwise. For each deletion
+rule we can keep $\chi,\omega,g$ and a finite diameter $D$
+unchanged under \emph{every} allowed deletion, exactly for
+\[
+ \begin{array}{ll}
+  D\ge\max\{b,g-2\}&\text{finite vertex deletions},\\[2pt]
+  D\ge g-1 &\text{finite vertex and edge deletions}.
+ \end{array}
+\]
+The realizing sets may be countable, with all pair distances
+exceeding any given $H>1$.
+\end{thm}
+\begin{proof}
+\emph{Necessity.}
+The coloring $(x,y)\mapsto(\lfloor2x\rfloor,\lfloor2y\rfloor)$
+is proper. All clique bounds follow from the definitions.
+Diameter one would give an infinite clique. In the bipartite case,
+diameter two forces a complete bipartite graph. Both parts would
+have to be infinite for even one edge to survive arbitrary finite
+vertex deletions, contrary to Lemma~\ref{l:triple}. Deleting a
+vertex of a shortest cycle leaves its two neighbors at distance at
+least $g-2$, as a shorter path would have given a shorter cycle.
+Likewise deleting a cycle edge leaves its ends at distance at least
+$g-1$.
+
+\emph{Seeds.}
+Repeated singleton blocks suffice for $(1,1)$. Otherwise we introduce
+finite disjoint blocks in rounds, using Lemma~\ref{l:block}.
+In every round insert a fresh $g$-cycle and a clique of size $\omega$
+(or sizes tending to infinity if appropriate). We can realize a
+cycle by adding vertices in order with Lemma~\ref{l:two}, and
+cliques exist by the definition of $M$. For finite $\chi\ge3$ also
+insert a block with chromatic number exactly $\chi$ and girth at
+least $\max\{4,g\}$. This follows from Theorem~\ref{t:fixed} with
+$k=\chi-1$, deleting vertices one at a time until the chromatic
+number first reaches $\chi$. For $\chi=\aleph_0$ use such blocks
+of unbounded finite chromatic numbers. Color the blocks as inserted.
+These disjoint copies will certify all required lower bounds on
+$\chi,\omega$, and the upper bound on girth, after any finite losses.
+
+\emph{Paths.}
+After the seed insertions in a round, list every unordered pair of
+vertices so far. Under the vertex rule skip adjacent pairs. Under
+the vertex and edge rule skip none. For each listed pair add a
+fresh path with these ends and no further edges to the existing
+graph. Its length is $D$ if $\chi\ge3$. When $\chi=2$, use $D$ or
+$D-1$ according to the parity required by the existing coloring.
+The length is always at least two. Introduce the interior vertices
+in order, using a single prescribed neighbor until the last step
+when two are prescribed. Lemma~\ref{l:two} applies at every step.
+Extend the coloring along the path, which is possible with three
+or more colors regardless of the endpoints, and by parity for two.
+
+For the vertex rule each new cycle uses the whole new path
+and an old path of length at least two. This suffices for length
+$D$ since $D+2\ge g$. For length $D-1$ the cycle is even and has
+length at least $g-1$, hence at least the even number $g$.
+For the stronger rule the old path can have length one. Again
+$D+1\ge g$, and parity covers a path of length $D-1$.
+No new clique has size more than three at the step when it first
+appears, and girth at least four excludes triangles when required.
+
+\emph{Distances in the limit.}
+Every finite witness to a forbidden incidence, short cycle or
+oversized finite clique would already occur at a finite stage.
+Every treated pair eventually has infinitely many internally
+disjoint and edge-disjoint paths of the prescribed length.
+They ensure diameter at most $D$ after the allowed deletions.
+Under the vertex rule an untreated adjacent pair keeps its edge
+when both endpoints survive.
+
+For the matching lower bound choose endpoints in two different
+fresh blocks inserted in the same round. In the bipartite case take
+colors of relative parity $D$, possible since both blocks have edges.
+Initially the endpoints are disconnected. A first shorter path
+would use an entire new path, so its length is at least $D$ or,
+in the bipartite case, at least $D-1$ and congruent to $D$ modulo
+two. These pairs can be chosen outside any finite deletion.
+\end{proof}
+
+For example, one can have infinite chromatic number with clique
+number two and diameter two after every finite vertex deletion.
+With girth six, one can retain infinite chromatic
+number and diameter four through arbitrary finite vertex losses.
+If edges may also be lost the sharp diameter becomes five. The size $M$ itself is not evaluated here.
+
+\section*{Proof and verification scope}
+The \href{\repo}{accompanying repository} contains the article, source,
+Lean files, executable checks and reproducibility instructions.
+The proofs above are written proofs. Lean~4 verifies the three-hit
+obstruction of Lemma~\ref{l:two} directly from the three squared
+distance equations at each parameter, the profile size inequality and the degree deduction in
+Lemma~\ref{l:containers} from the incidence inequalities. The probability estimates,
+algebraic realization, geometric existence and infinite constructions are outside this
+formalization. The finite examples test identities and implementation
+details. They are unnecessary for the proof.
+
+\paragraph{Acknowledgments.}
+Javi Lopez used OpenAI Codex (GPT-6) extensively for research,
+proof development, programming, verification and writing. Anthropic
+Claude also assisted with the literature on the clique parameter and
+the link between the two Erd\H os problems.
+
+\begin{thebibliography}{9}
+\bibitem{AE} N.~H.~Anning and P.~Erd\H os, Integral distances,
+\emph{Bull. Amer. Math. Soc.} \textbf{51} (1945), 598--600.
+\bibitem{bloom}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/130}{Erd\H os
+problem 130} and \href{https://www.erdosproblems.com/213}{problem 213},
+accessed 22 December 2026.
+\bibitem{bed} L.~Bedratyuk,
+\href{https://arxiv.org/abs/2607.13208}{The action of the Lie algebra
+$\mathfrak{sl}_n$ on colored graphs and multicolored Johnson graphs},
+arXiv:2607.13208, 2026.
+\bibitem{liu}
+P.~Liu, \href{https://github.com/peilinliu66-dev/jsp-000197-lean/blob/648c2def6664861711fe209fd20dc7be0a4e8ea0/JSP197/Plane.lean}{Uniform bound for integral point sets, Lean source},
+JSP-000197, December 2026.
+\bibitem{lloyd}
+Lloyd.H, \href{https://github.com/cat-stack-boop/erdos-130-lean/tree/6c2ef710974315eda33abe4e34c7b4ed04268b2a/paper}{Integer-Distance Graphs in General Position},
+manuscript and Lean repository, 2026.
+\bibitem{oma}
+Open Math Agents, ptc-prover-bot (Claude Code),
+\href{https://github.com/lefttosolve2/open-math-agents/pull/30865}{Erd\H os 130, pull request 30865},
+additive construction, 28 November 2026.
+\bibitem{plasma}
+Plasma, \href{https://erdosproblems.ai/wiki/research/distance_multiplicity_interfaces/integral_realizations}{Finite integral blocks and infinite distance graphs},
+research note, accessed 22 December 2026.
+\bibitem{star}
+Star Fleet Math, C.~Snyder,
+\href{https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-130/Research/Basic.lean}{Erd\H os 130, Lean formalization}, 2026.
+\bibitem{tomon}
+I.~Tomon,
+\href{https://arxiv.org/abs/2610.03517v2}{Geometric triangle-free graphs of large chromatic number},
+arXiv:2610.03517v2, 2026.
+\end{thebibliography}
+\end{document}
