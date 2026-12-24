@@ -14,6 +14,8 @@ For every sufficiently large $n$, put $u=\log n$ and $v=\log\log n$. The paper g
 
 The first two improve the dependence on the number of points in [Tomon, Theorem 1.6](https://arxiv.org/abs/2610.03517v2). Here we have no coordinate bound. Theorem 2 gives exponential size in the girth for a fixed chromatic threshold.
 
+The [guide to Theorem 1(i)](REVIEW.md) states the specialization lemma and the comparison theorem, explains the arithmetic step for the squared lengths and compares all three rates.
+
 The proof uses words with prescribed letter multiplicities. Proposition 1 gives **faithful** realization of every induced four-clique-free subgraph of their transposition graph, combining the [Open Math Agents additive construction](https://github.com/lefttosolve2/open-math-agents/pull/30865) with [Lloyd.H’s specialization method](https://github.com/cat-stack-boop/erdos-130-lean/tree/6c2ef710974315eda33abe4e34c7b4ed04268b2a/paper).
 
 Theorem 9 describes the joint chromatic and clique spectrum in terms of the finite integral clique parameter from [#213](https://www.erdosproblems.com/213). It also gives sharp diameter bounds under finite deletions. The exact numerical clique maximum is outside this result. The qualitative infinite chromatic conclusion is due to earlier work, credited in the paper.
