@@ -16,6 +16,8 @@ The first two improve the dependence on the number of points in [Tomon, Theorem 
 
 The [guide to Theorem 1(i)](REVIEW.md) states the specialization lemma and the comparison theorem, explains the arithmetic step for the squared lengths and compares all three rates.
 
+A [separate verification guide](VERIFICATION-GUIDE-efft9h.md) checks Theorems 1(ii)–(iii), 2 and 9, with Lemmas 6–8, step by step and matches the Lean statements to Lemma 6.
+
 The proof uses words with prescribed letter multiplicities. Proposition 1 gives **faithful** realization of every induced four-clique-free subgraph of their transposition graph, combining the [Open Math Agents additive construction](https://github.com/lefttosolve2/open-math-agents/pull/30865) with [Lloyd.H’s specialization method](https://github.com/cat-stack-boop/erdos-130-lean/tree/6c2ef710974315eda33abe4e34c7b4ed04268b2a/paper).
 
 Theorem 9 describes the joint chromatic and clique spectrum in terms of the finite integral clique parameter from [#213](https://www.erdosproblems.com/213). It also gives sharp diameter bounds under finite deletions. The exact numerical clique maximum is outside this result. The qualitative infinite chromatic conclusion is due to earlier work, credited in the paper.
